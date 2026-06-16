@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexZone Fitness | Club</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">FLEX<span>ZONE</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Auth Actions Container -->
+        <div id="navAuthActions">
+            <button class="btn nav-btn" onclick="openAuthModal()">Login / Sign Up</button>
+        </div>
+    </header>
+
+    <!-- Home / Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>NO PAIN, NO <span>GAIN</span></h1>
+            <p>There is no substitute for hard work. Build your body, shape your future.</p>
+            <a href="#pricing" class="btn cta-btn">Join Us Now</a>
+        </div>
+    </section>
+
+    <!-- ====== USER DASHBOARD SECTION (Hidden by Default) ====== -->
+    <section id="dashboard" class="dashboard-section" style="display: none;">
+        <h2>Welcome Back, <span id="dashWelcomeName">User</span>!</h2>
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <i class="fa-solid fa-calendar-check text-neon"></i>
+                <h3>Attendance</h3>
+                <p class="stat">85%</p>
+                <span>This Month</span>
+            </div>
+            <div class="dash-card">
+                <i class="fa-solid fa-fire text-neon"></i>
+                <h3>Workout Streak</h3>
+                <p class="stat">5 Days</p>
+                <span>Keep it up!</span>
+            </div>
+            <div class="dash-card">
+                <i class="fa-solid fa-id-card text-neon"></i>
+                <h3>Current Plan</h3>
+                <p id="dashPlanStatus" class="stat-text">No Active Plan</p>
+                <span>Premium Access</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About <span>Us</span></h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>We Push You To Your Limits</h3>
+                <p>FlexZone aik state-of-the-art fitness center hai jahan certified trainers aur premium environment aapko aapke fitness goals achieve karne mein madad karta hai.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>Our <span>Services</span></h2>
+        <div class="card-container">
+            <div class="card"><i class="fa-solid fa-dumbbell"></i><h3>Weight Training</h3><p>Professional heavy lifting equipment aur guidance.</p></div>
+            <div class="card"><i class="fa-solid fa-heart-pulse"></i><h3>Cardio Fitness</h3><p>High-intensity cardio sessions weight loss ke liye.</p></div>
+            <div class="card"><i class="fa-solid fa-person-yoga"></i><h3>Yoga & Flex</h3><p>Mental peace aur body flexibility ke liye specialized classes.</p></div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <h2>Gym <span>Facilities</span></h2>
+        <div class="card-container">
+            <div class="card"><i class="fa-solid fa-shower"></i><h3>Hot Showers</h3></div>
+            <div class="card"><i class="fa-solid fa-glass-water"></i><h3>Juice Bar</h3></div>
+            <div class="card"><i class="fa-solid fa-clock"></i><h3>24/7 Access</h3></div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2>Choose Your <span>Plan</span></h2>
+        <div class="price-container">
+            <div class="price-card">
+                <h3>Basic Plan</h3>
+                <div class="price">$20<span>/mo</span></div>
+                <ul>
+                    <li>Gym Access (Standard Hours)</li>
+                    <li>1 Free Trainer Consultation</li>
+                </ul>
+                <button class="btn price-btn" onclick="openPaymentModal('Basic Plan')">Select Plan</button>
+            </div>
+            <div class="price-card premium">
+                <h3>Premium Plan</h3>
+                <div class="price">$50<span>/mo</span></div>
+                <ul>
+                    <li>24/7 Unlimited Access</li>
+                    <li>Personal Certified Trainer</li>
+                    <li>Free Diet Plans</li>
+                </ul>
+                <button class="btn price-btn" onclick="openPaymentModal('Premium Plan')">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact <span>Us</span></h2>
+        <div class="contact-form-container">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="input-group">
+                    <input type="text" id="contactName" required placeholder=" ">
+                    <label>Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="contactEmail" required placeholder=" ">
+                    <label>Your Email</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="contactMessage" required placeholder=" "></textarea>
+                    <label>Message</label>
+                </div>
+                <button type="submit" class="btn submit-btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ====== CUSTOM NOTIFICATION POPUP (Screen Alert) ====== -->
+    <div id="customAlert" class="alert-overlay">
+        <div class="alert-box">
+            <div class="alert-icon"><i id="alertIcon" class="fa-solid fa-circle-check"></i></div>
+            <h3 id="alertTitle">Success!</h3>
+            <p id="alertMessage">Your action was completed.</p>
+            <button class="btn" onclick="closeCustomAlert()">Awesome</button>
+        </div>
+    </div>
+
+    <!-- ====== MODALS (POPUPS) ====== -->
+
+    <!-- Login/Sign Up Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content animated-modal">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-tabs">
+                <button id="loginTab" class="tab-btn active" onclick="switchAuth('login')">Login</button>
+                <button id="signupTab" class="tab-btn" onclick="switchAuth('signup')">Sign Up</button>
+            </div>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <!-- Name field dynamically added via JS for Signup -->
+                <div id="authNameField" class="input-group" style="display: none;">
+                    <input type="text" id="authName" placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="authEmail" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="authPassword" required placeholder=" ">
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn submit-btn" id="authSubmitBtn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment / Checkout Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content animated-modal">
+            <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 20px;">Checkout - <span id="selectedPlanName" style="color: #ff5722;"></span></h3>
+            <form id="paymentForm" onsubmit="handlePaymentSubmit(event)">
+                <div class="input-group">
+                    <input type="text" id="payName" required placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="payNumber" required placeholder=" ">
+                    <label>Phone Number</label>
+                </div>
+                <div class="input-group">
+                    <select id="payMethod" required onchange="toggleCardField()">
+                        <option value="" disabled selected hidden></option>
+                        <option value="Credit/Debit Card">Credit / Debit Card</option>
+                        <option value="Cash at Gym">Cash at Gym Desk</option>
+                    </select>
+                    <label>Payment Method</label>
+                </div>
+                <div class="input-group" id="cardField" style="display: none;">
+                    <input type="text" id="payCard" placeholder=" ">
+                    <label>Card Number (16 Digits)</label>
+                </div>
+                <button type="submit" class="btn submit-btn">Confirm Membership</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
